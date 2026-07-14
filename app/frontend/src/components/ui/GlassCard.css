@@ -1,0 +1,74 @@
+/* === SKETCH CARD — Pen Drawing + Watercolor === */
+
+.glass-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--card-shadow);
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+/* Double-line sketch border effect */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border: 1px solid var(--pencil-soft);
+    border-radius: calc(var(--radius-lg) + 2px);
+    opacity: 0.2;
+    transform: rotate(0.2deg);
+    pointer-events: none;
+}
+
+.glass-card--hover:hover {
+    background: var(--card-bg-hover);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+    border-color: var(--card-border-hover);
+}
+
+.glass-card--hover:active {
+    transform: translateY(0);
+    box-shadow: var(--card-shadow);
+}
+
+.glass-card--strong {
+    background: rgba(255, 252, 245, 0.9);
+    border: 2px solid var(--card-border);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.glass-card--subtle {
+    background: rgba(255, 252, 245, 0.45);
+    border: 1px dashed var(--pencil-soft);
+    box-shadow: 1px 2px 6px rgba(44, 24, 16, 0.03);
+}
+
+.glass-card--subtle::before {
+    display: none;
+}
+
+.glass-card--dark {
+    background: rgba(44, 24, 16, 0.78);
+    border: 1.5px solid rgba(255, 252, 245, 0.12);
+    color: #faf6ef;
+}
+
+.glass-card--accent-teal {
+    border-color: var(--wc-teal);
+    box-shadow: var(--card-shadow), 0 0 0 1px rgba(96, 180, 168, 0.1);
+}
+
+.glass-card--accent-teal:hover {
+    border-color: var(--wc-teal-dark);
+    box-shadow: var(--card-shadow-hover), 0 4px 16px rgba(96, 180, 168, 0.15);
+}
+
+.glass-card--accent-rose {
+    border-color: var(--wc-rose);
+}
+
+.glass-card--accent-rose:hover {
+    box-shadow: var(--card-shadow-hover), 0 4px 16px rgba(204, 120, 110, 0.15);
+}
